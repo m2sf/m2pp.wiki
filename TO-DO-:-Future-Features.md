@@ -218,9 +218,13 @@ alias indexArg = <Modula-2 expression> ;
 #### Invocation ####
 
 ```modula-2
-(*?FORIN(i, RESWORD)*)
-Insert(table, RESWORD(i));
-(*?NIROF*)
+
+(*?pim*)(*?FORIN(i, RESWORD)*)
+Insert(table, RESWORD(i));(*?NIROF*)(*?;*)
+```
+
+```modula-2
+(*?iso*)list := { (*?FORIN(i, RESWORD*)RESWORD(i), (*?NIROF*)};(*?;*)
 ```
 
 #### Expanded Result ####
@@ -231,4 +235,8 @@ Insert(table, "AND");
 Insert(table, "ARGLIST");
 Insert(table, "ARRAY");
 ...
+```
+
+```modula-2
+list := { "ALIAS", "AND", "ARGLIST", "ARRAY", ... }
 ```
