@@ -177,10 +177,22 @@ m[5] := 100000;
 
 ```
 mapDefinition :=
-  '(*?MAP(' mapIdent ( ',' mapParam )+ ')*)'
+  openingTag body closingTag
   ;
 
-alias mapIdent, mapParam = StdIdent ;
+openingTag :=
+  '(*?MAP(' mapIdent ')*)'
+  ;
+
+body :=
+  mapMember ( ',' mapMember )*  
+  ;
+
+alias mapIdent, mapMember = StdIdent ;
+
+closingTag :=
+  '(*?PAM*)'
+  ;
 ```
 
 ### Invocation ###
