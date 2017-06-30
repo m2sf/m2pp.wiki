@@ -212,9 +212,9 @@ Insert(table, RESWORD(i));
 #### Expanded Result ####
 
 ```modula-2
-table[0] := "ALIAS";
-table[1] := "AND";
-table[2] := "ARGLIST";
-table[3] := "ARRAY";
+Insert(table, "ALIAS");
+Insert(table, "AND");
+Insert(table, "ARGLIST");
+Insert(table, "ARRAY");
 ...
 ```
