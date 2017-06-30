@@ -61,3 +61,104 @@ subtrahend := TwosComplement(CARDINAL, value);
 ```modula-2
 subtrahend := MAX(CARDINAL) - value + 1
 ```
+
+## FOR TO Loop ##
+
+### Invocation ###
+
+```
+forToLoop :=
+  openingTag body closingTag
+  ;
+
+openingTag :=
+  '(*?FORTO(' loopVariant ',' startValue ',' endValue ')*)'
+  ;
+
+body :=
+  printableCharacter*
+  ;
+
+closingTag :=
+  '(*?OTROF*)'
+  ;
+```
+
+### Example ###
+
+#### Invocation ####
+
+```modula-2
+(*?FORTO(i, 0, 4)*)
+m[i] := POW10(i);
+(*?OTROF*)
+```
+
+#### Expanded Result ####
+
+```modula-2
+m[0] := 1;
+m[1] := 10;
+m[2] := 100;
+m[3] := 1000;
+m[4] := 10000;
+```
+
+## Functions ##
+
+### Definition ###
+
+```
+functionDefinition :=
+  openingTag body closingTag
+  ;
+
+openingTag :=
+  '(*?DEFUN(' functionIdent ( ',' functionParam )* ')*)'
+  ;
+
+alias functionIdent, functionParam = StdIdent ;
+
+body :=
+  printableCharacter*
+  ;
+
+closingTag :=
+  '(*?NUFED*)'
+  ;
+```
+
+### Invocation ###
+
+```
+functionInvocation :=
+  functionIdent '(' argList? ')'
+  ;
+
+argList :=
+  arg ( ',' arg )*
+  ;
+
+alias arg = <Modula-2 expression> ;
+```
+
+### Example ###
+
+#### Definition ####
+
+```modula-2
+(*?DEFUN(POW10, n)*)
+(*?IF(n=0)*)1(*?ELSE*)POW10(n-1)(*?FI*)
+(*?NUFED*)
+```
+
+#### Invocation ####
+
+```modula-2
+POW10(5);
+```
+
+#### Expanded Result ####
+```modula-2
+100000
+```
