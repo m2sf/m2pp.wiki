@@ -170,3 +170,51 @@ m[3] := 1000;
 m[4] := 10000;
 m[5] := 100000;
 ```
+
+## Maps ##
+
+### Definition ###
+
+```
+mapDefinition :=
+  '(*?MAP(' mapIdent ( ',' mapParam )+ ')*)'
+  ;
+
+alias mapIdent, mapParam = StdIdent ;
+```
+
+### Invocation ###
+
+```
+mapInvocation :=
+  mapIdent '(' indexArg ')'
+  ;
+
+alias indexArg = <Modula-2 expression> ;
+```
+
+### Example ###
+
+#### Definition ####
+
+```modula-2
+(*?MAP(RESWORD, "ALIAS", "AND", "ARGLIST", "ARRAY", ...)*)
+```
+
+#### Invocation ####
+
+```modula-2
+(*?FORTO(i, 0, ...)*)
+Insert(table, MAP(i));
+(*?OTROF*)
+```
+
+#### Expanded Result ####
+
+```modula-2
+table[0] := "ALIAS";
+table[1] := "AND";
+table[2] := "ARGLIST";
+table[3] := "ARRAY";
+...
+```
