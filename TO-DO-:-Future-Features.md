@@ -198,15 +198,17 @@ alias indexArg = <Modula-2 expression> ;
 #### Definition ####
 
 ```modula-2
-(*?MAP(RESWORD, "ALIAS", "AND", "ARGLIST", "ARRAY", ...)*)
+(*?MAP(RESWORD)*)
+"ALIAS", "AND", "ARGLIST", "ARRAY", ...
+(*?PAM*)
 ```
 
 #### Invocation ####
 
 ```modula-2
-(*?FORTO(i, 0, ...)*)
+(*?FORIN(i, RESWORD)*)
 Insert(table, RESWORD(i));
-(*?OTROF*)
+(*?NIROF*)
 ```
 
 #### Expanded Result ####
