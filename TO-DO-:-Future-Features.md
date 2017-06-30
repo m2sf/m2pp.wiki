@@ -224,7 +224,7 @@ Insert(table, RESWORD(i));(*?NIROF*)(*?;*)
 ```
 
 ```modula-2
-(*?iso*)list := { (*?FORIN(i, RESWORD*)RESWORD(i), (*?NIROF*)};(*?;*)
+(*?iso*)table := { (*?FORIN(i, RESWORD*)RESWORD(i), (*?NIROF*)};(*?;*)
 ```
 
 #### Expanded Result ####
@@ -238,5 +238,5 @@ Insert(table, "ARRAY");
 ```
 
 ```modula-2
-list := { "ALIAS", "AND", "ARGLIST", "ARRAY", ... }
+table := { "ALIAS", "AND", "ARGLIST", "ARRAY", ... }
 ```
