@@ -205,7 +205,7 @@ alias indexArg = <Modula-2 expression> ;
 
 ```modula-2
 (*?FORTO(i, 0, ...)*)
-Insert(table, MAP(i));
+Insert(table, RESWORD(i));
 (*?OTROF*)
 ```
 
