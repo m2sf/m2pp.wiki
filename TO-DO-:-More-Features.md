@@ -90,7 +90,7 @@ closingTag :=
 
 ```modula-2
 (*?FORTO(i, 0, 4)*)
-m[i] := POW10(i);
+m[i] := 2*i+1;
 (*?OTROF*)
 ```
 
@@ -98,10 +98,10 @@ m[i] := POW10(i);
 
 ```modula-2
 m[0] := 1;
-m[1] := 10;
-m[2] := 100;
-m[3] := 1000;
-m[4] := 10000;
+m[1] := 3;
+m[2] := 5;
+m[3] := 7;
+m[4] := 9;
 ```
 
 ## Functions ##
@@ -155,10 +155,18 @@ alias arg = <Modula-2 expression> ;
 #### Invocation ####
 
 ```modula-2
-POW10(5);
+(*?FORTO(i, 0, 5)*)
+m[i] := POW10(i);
+(*?OTROF*)
 ```
 
 #### Expanded Result ####
+
 ```modula-2
-100000
+m[0] := 1;
+m[1] := 10;
+m[2] := 100;
+m[3] := 1000;
+m[4] := 10000;
+m[5] := 100000;
 ```
