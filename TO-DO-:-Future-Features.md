@@ -1,5 +1,51 @@
 ## Directives ##
 
+### IF, ELSE ###
+
+The `IF` directive shall insert source text within its body conditionally depending on a relational expression. Source text placed between the opening tag and an optional `ELSE` tag or the closing tag will be copied into the output if the relational expression is true. Source text placed between an optional `ELSE` tag and the closing tag will be copied into the output if the relational expression is false.
+
+```
+if :=
+  openingTag body ( elseTag body )? closingTag
+  ;
+
+openingTag :=
+  '(*?IF(' term relOp term ')*)'
+  ;
+
+body :=
+  printableCharacter*
+  ;
+
+elseTag :=
+  '(*?ELSE*)'
+  ;
+
+closingTag :=
+  '(*?FI*)'
+  ;
+```
+
+#### Example ####
+
+The following fragment of template source
+
+```modula-2
+CONST VersionString = (*?IF(ver=iso)*)"ISO"(*?ELSE*)PIM(*?FI*)
+```
+
+will be expanded to the following output
+
+```modula-2
+CONST VersionString = "ISO";
+```
+if the value of placeholder `ver` is `iso`, otherwise
+
+```modula-2
+CONST VersionString = "PIM";
+```
+
+
 ### FORTO ###
 
 The `FORTO` directive shall insert source text within its body repeatedly depending on a loop variant. The loop variant may be referenced within the body and any such reference shall be replaced with the value of the loop variant at each iteration.
