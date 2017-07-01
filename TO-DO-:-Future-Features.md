@@ -31,19 +31,21 @@ closingTag :=
 The following fragment of template source
 
 ```modula-2
-CONST VersionString = (*?IF(ver=iso)*)"ISO"(*?ELSE*)PIM(*?FI*)
+CONST VersionString = (*?IF(ver="iso")*)"ISO version"(*?ELSE*)"PIM version"(*?FI*)
 ```
 
 will be expanded to the following output
 
 ```modula-2
-CONST VersionString = "ISO";
+CONST VersionString = "ISO version";
 ```
-if the value of placeholder `ver` is `iso`, otherwise
+if the value of placeholder `ver` matches `"iso"`, or
 
 ```modula-2
 CONST VersionString = "PIM";
 ```
+
+if the value of placeholder `ver` does not match `"iso"`.
 
 
 ### FORTO ###
