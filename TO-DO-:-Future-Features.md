@@ -41,21 +41,36 @@ closingTag :=
 The following fragment of template source
 
 ```modula-2
-CONST VersionString = (*?IF(ver="iso")*)"ISO version"(*?ELSE*)"PIM version"(*?FI*)
+PROCEDURE NewSet64
+(*?IF(ver="16bit")*)
+  ( VAR set : Set64; seg3, seg2, seg1, seg0 : CARDINAL );
+(*?ELIF(ver="32bit")*)
+  ( VAR set : Set64; seg1, seg0 : CARDINAL );
+(*?ELIF(ver="64bit")*)
+  ( VAR set : Set64; value : CARDINAL );
+(*?FI*)
 ```
+will be expanded to the following output,
 
-will be expanded to the following output
+if `ver` matches `"16bit"`
 
 ```modula-2
-CONST VersionString = "ISO version";
+PROCEDURE NewSet64
+  ( VAR set : Set64; seg3, seg2, seg1, seg0 : CARDINAL );
 ```
-if the value of placeholder `ver` matches `"iso"`, or
+if `ver` matches `"32bit"`
 
 ```modula-2
-CONST VersionString = "PIM version";
+PROCEDURE NewSet64
+  ( VAR set : Set64; seg1, seg0 : CARDINAL );
 ```
 
-if the value of placeholder `ver` does not match `"iso"`.
+and if `ver` matches `"64bit"`
+
+```modula-2
+PROCEDURE NewSet64
+  ( VAR set : Set64; value : CARDINAL );
+```
 
 
 ### FORTO ###
