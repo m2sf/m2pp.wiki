@@ -137,6 +137,7 @@ CASE size OF
 | 3 : string^.intern := CAST(AOC.Len3, addr)
 ...
 | 80 : string^.intern := CAST(AOC.Len80, addr)
+END; (* CASE *)
 ```
 
 ## Functions ##
