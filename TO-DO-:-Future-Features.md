@@ -112,10 +112,12 @@ An invocation of macro `CAT` shall be replaced in the output with the concatenat
 
 ```
 cat :=
-  '(*?CAT(' expr ',' expr ')*)'
+  '(*?CAT(' component ( ',' component )+ ')*)'
   ;
 
-alias expr = <Modula-2 expression> ;
+component :=
+  printableCharacter*
+  ;
 ```
 
 ### Example ###
@@ -123,23 +125,35 @@ alias expr = <Modula-2 expression> ;
 #### Invocation ####
 
 ```modula-2
-CASE size OF
+(*?CAT(Foo, Bar)*)
+```
+
+```modula-2
+TYPE VariableLengthString = RECORD
+  CASE length : CARDINAL OF
 (*?FORTO(i, 1, 80)*)
-(*?IF(i=1)*) (*?ELSE*)|(*?FI*) i : string^.intern := CAST(AOC.(*?CAT(Len, i)*), addr)
+  (*?IF(i=1)*) (*?ELSE*)|(*?FI*) i : string : (*?CAT(String, i)*)
 (*?OTROF*)
-END; (* CASE *)
+  END (* CASE *)
+END; (* VariableLengthString *)
 ```
 
 #### Expanded Result ####
 
 ```modula-2
-CASE size OF
-  1 : string^.intern := CAST(AOC.Len1, addr)
-| 2 : string^.intern := CAST(AOC.Len2, addr)
-| 3 : string^.intern := CAST(AOC.Len3, addr)
-...
-| 80 : string^.intern := CAST(AOC.Len80, addr)
-END; (* CASE *)
+FooBar
+```
+
+```modula-2
+TYPE VariableLengthString = RECORD
+  CASE length : CARDINAL OF
+    1 : string : String1
+  | 2 : string : String2
+  | 3 : string : String3
+  ...
+  | 80 : string80 : String80
+  END (* CASE *)
+END (* VariableLengthString *)
 ```
 
 ## Predefined Macro EVAL ##
