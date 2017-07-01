@@ -106,7 +106,7 @@ END (* VariableLengthString *)
 
 ## Predefined Macro EVAL ##
 
-An invocation of macro `EVAL` shall be replaced in the output with the value of its argument. Its argument shall be an arithmetic expression.
+The `EVAL` directive shall be replaced in the output with the value of its argument. Its argument shall be an arithmetic expression.
 
 ### Invocation ###
 
