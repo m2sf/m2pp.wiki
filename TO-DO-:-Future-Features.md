@@ -104,7 +104,7 @@ m[3] := 7;
 m[4] := 9;
 ```
 
-## Affixing a FOR TO Loop Variant to an Identifier ##
+## Identifier Concatenation ##
 
 ### Invocation ###
 
@@ -123,7 +123,7 @@ alias ident, variant = StdIdent ;
 ```modula-2
 CASE size OF
 (*?FORTO(i, 1, 80)*)
-(*?IF(i=1) (*?ELSE*)|(*?FI*) i : string^.intern := CAST(AOC.(*?CAT(Len, i)*), addr)
+(*?IF(i=1)*) (*?ELSE*)|(*?FI*) i : string^.intern := CAST(AOC.(*?CAT(Len, i)*), addr)
 (*?OTROF*)
 END; (* CASE *)
 ```
