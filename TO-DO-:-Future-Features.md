@@ -1,73 +1,11 @@
-## Macros ##
+## Directives ##
 
-### Definition ###
+### FORTO ###
 
-A macro shall be defined by a left-most opening tag which includes a comma delimited argument list enclosed by parentheses. The first argument shall be an identifier denoting the macro's name. It shall be mandatory. Further arguments shall be optional identifiers denoting the macro's parameters. The opening tag shall be followed by the body of the macro. The body shall contain its definition. The body shall be followed by a right-most closing tag.
-
+The `FORTO` directive shall insert source text within its body repeatedly depending on a loop variant. The loop variant may be referenced within the body and any such reference shall be replaced with the value of the loop variant at each iteration.
+ 
 ```
-macroDefinition :=
-  openingTag body closingTag
-  ;
-
-openingTag :=
-  '(*?MACRO(' macroIdent ( ',' macroParam )* ')*)'
-  ;
-
-alias macroIdent, macroParam = StdIdent ;
-
-body :=
-  printableCharacter*
-  ;
-
-closingTag :=
-  '(*?ORCAM*)'
-  ;
-```
-
-### Invocation ###
-
-An invocation of a macro shall be denoted by the macro's identifier, followed by a comma separated argument list in parentheses, if and only if the macro's definition specifies any parameters.
-
-```
-macroInvocation :=
-  macroIdent ( '(' argList ')' )?
-  ;
-
-argList :=
-  arg ( ',' arg )*
-  ;
-
-alias arg = <Modula-2 expression> ;
-```
-
-### Example ###
-
-#### Definition ####
-
-```modula-2
-(*?MACRO(TwosComplement, T, v)*)
-MAX(T) - v + 1
-(*?ORCAM*)
-```
-
-#### Invocation ####
-
-```modula-2
-subtrahend := TwosComplement(CARDINAL, value);
-```
-
-#### Expanded Result ####
-
-```modula-2
-subtrahend := MAX(CARDINAL) - value + 1
-```
-
-## FOR TO Loop ##
-
-### Invocation ###
-
-```
-forToLoop :=
+forTo :=
   openingTag body closingTag
   ;
 
@@ -104,9 +42,9 @@ m[3] := 0;
 m[4] := 0;
 ```
 
-## Predefined Macro CAT ##
+## CAT ##
 
-An invocation of macro `CAT` shall be replaced in the output with the concatenation of its arguments.
+The `CAT` directive shall be replaced in the output with the concatenation of its arguments.
 
 ### Invocation ###
 
@@ -125,13 +63,19 @@ component :=
 #### Invocation ####
 
 ```modula-2
-(*?CAT(Foo, Bar)*)
+(*?FORTO(i, 1, 80)*)
+TYPE (*?CAT(String, i)*) = ARRAY [0..i] OF CHAR;
+(*?OTROF*)
 ```
 
 #### Expanded Result ####
 
 ```modula-2
-FooBar
+TYPE String1 = ARRAY [0..1] OF CHAR;
+TYPE String2 = ARRAY [0..1] OF CHAR;
+TYPE String3 = ARRAY [0..1] OF CHAR;
+...
+TYPE String80 = ARRAY [0..80] OF CHAR;
 ```
 
 #### Invocation ####
@@ -186,73 +130,6 @@ alias expr = <Modula-2 expression> ;
 
 ```modula-2
 1, 3, 5, 7, 9, 11, 13, 15
-```
-
-## Functions ##
-
-### Definition ###
-
-```
-functionDefinition :=
-  openingTag body closingTag
-  ;
-
-openingTag :=
-  '(*?DEFUN(' functionIdent ( ',' functionParam )* ')*)'
-  ;
-
-alias functionIdent, functionParam = StdIdent ;
-
-body :=
-  printableCharacter*
-  ;
-
-closingTag :=
-  '(*?NUFED*)'
-  ;
-```
-
-### Invocation ###
-
-```
-functionInvocation :=
-  functionIdent '(' argList? ')'
-  ;
-
-argList :=
-  arg ( ',' arg )*
-  ;
-
-alias arg = <Modula-2 expression> ;
-```
-
-### Example ###
-
-#### Definition ####
-
-```modula-2
-(*?DEFUN(POW10, n)*)
-(*?IF(n=0)*)1(*?ELSE*)POW10(n-1)(*?FI*)
-(*?NUFED*)
-```
-
-#### Invocation ####
-
-```modula-2
-(*?FORTO(i, 0, 5)*)
-m[i] := POW10(i);
-(*?OTROF*)
-```
-
-#### Expanded Result ####
-
-```modula-2
-m[0] := 1;
-m[1] := 10;
-m[2] := 100;
-m[3] := 1000;
-m[4] := 10000;
-m[5] := 100000;
 ```
 
 ## Maps ##
@@ -326,4 +203,137 @@ Insert(table, "ARRAY");
 ```modula-2
 (* ISO version *)
 table := { "ALIAS", "AND", "ARGLIST", "ARRAY", ... }
+```
+
+
+## Functions ##
+
+### Definition ###
+
+```
+functionDefinition :=
+  openingTag body closingTag
+  ;
+
+openingTag :=
+  '(*?DEFUN(' functionIdent ( ',' functionParam )* ')*)'
+  ;
+
+alias functionIdent, functionParam = StdIdent ;
+
+body :=
+  printableCharacter*
+  ;
+
+closingTag :=
+  '(*?NUFED*)'
+  ;
+```
+
+### Invocation ###
+
+```
+functionInvocation :=
+  functionIdent '(' argList? ')'
+  ;
+
+argList :=
+  arg ( ',' arg )*
+  ;
+
+alias arg = <Modula-2 expression> ;
+```
+
+### Example ###
+
+#### Definition ####
+
+```modula-2
+(*?DEFUN(POW10, n)*)
+(*?IF(n=0)*)1(*?ELSE*)POW10(n-1)(*?FI*)
+(*?NUFED*)
+```
+
+#### Invocation ####
+
+```modula-2
+(*?FORTO(i, 0, 5)*)
+m[i] := POW10(i);
+(*?OTROF*)
+```
+
+#### Expanded Result ####
+
+```modula-2
+m[0] := 1;
+m[1] := 10;
+m[2] := 100;
+m[3] := 1000;
+m[4] := 10000;
+m[5] := 100000;
+```
+
+
+## Macros ##
+
+### Definition ###
+
+A macro shall be defined by a left-most opening tag which includes a comma delimited argument list enclosed by parentheses. The first argument shall be an identifier denoting the macro's name. It shall be mandatory. Further arguments shall be optional identifiers denoting the macro's parameters. The opening tag shall be followed by the body of the macro. The body shall contain its definition. The body shall be followed by a right-most closing tag.
+
+```
+macroDefinition :=
+  openingTag body closingTag
+  ;
+
+openingTag :=
+  '(*?MACRO(' macroIdent ( ',' macroParam )* ')*)'
+  ;
+
+alias macroIdent, macroParam = StdIdent ;
+
+body :=
+  printableCharacter*
+  ;
+
+closingTag :=
+  '(*?ORCAM*)'
+  ;
+```
+
+### Invocation ###
+
+An invocation of a macro shall be denoted by the macro's identifier, followed by a comma separated argument list in parentheses, if and only if the macro's definition specifies any parameters.
+
+```
+macroInvocation :=
+  macroIdent ( '(' argList ')' )?
+  ;
+
+argList :=
+  arg ( ',' arg )*
+  ;
+
+alias arg = <Modula-2 expression> ;
+```
+
+### Example ###
+
+#### Definition ####
+
+```modula-2
+(*?MACRO(TwosComplement, T, v)*)
+MAX(T) - v + 1
+(*?ORCAM*)
+```
+
+#### Invocation ####
+
+```modula-2
+subtrahend := TwosComplement(CARDINAL, value);
+```
+
+#### Expanded Result ####
+
+```modula-2
+subtrahend := MAX(CARDINAL) - value + 1
 ```
