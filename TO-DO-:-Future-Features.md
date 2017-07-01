@@ -104,12 +104,14 @@ m[3] := 7;
 m[4] := 9;
 ```
 
-## Identifier Concatenation ##
+## Predefined Macro CAT ##
+
+An invocation of macro `CAT` shall be replaced in the output with the concatenation of its arguments.
 
 ### Invocation ###
 
 ```
-catMacro :=
+cat :=
   '(*?CAT(' ident ',' variant ')*)'
   ;
 
@@ -138,6 +140,34 @@ CASE size OF
 ...
 | 80 : string^.intern := CAST(AOC.Len80, addr)
 END; (* CASE *)
+```
+
+## Predefined Macro EVAL ##
+
+An invocation of macro `EVAL` shall be replaced in the output with the value of its argument. Its argument shall be an arithmetic expression.
+
+### Invocation ###
+
+```
+eval :=
+  '(*?EVAL(' expr ')*)'
+  ;
+
+alias expr = <Modula-2 expression> ;
+```
+
+### Example ###
+
+#### Invocation ####
+
+```modula-2
+1(*?FORTO(i, 1, 7)*), (*?EVAL(2*i+1)*)(*?OTROF*)
+```
+
+#### Expanded Result ####
+
+```modula-2
+1, 3, 5, 7, 9, 11, 13, 15
 ```
 
 ## Functions ##
