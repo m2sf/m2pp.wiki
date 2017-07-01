@@ -22,9 +22,9 @@ closingTag :=
   ;
 ```
 
-### Example ###
+#### Example ####
 
-#### Invocation ####
+The following fragment of template source
 
 ```modula-2
 (*?FORTO(i, 0, 4)*)
@@ -32,7 +32,7 @@ m[i] := 0;
 (*?OTROF*)
 ```
 
-#### Expanded Result ####
+will be expanded to the following output
 
 ```modula-2
 m[0] := 0;
@@ -42,11 +42,9 @@ m[3] := 0;
 m[4] := 0;
 ```
 
-## CAT ##
+### CAT ###
 
 The `CAT` directive shall be replaced in the output with the concatenation of its arguments.
-
-### Invocation ###
 
 ```
 cat :=
@@ -58,9 +56,9 @@ component :=
   ;
 ```
 
-### Examples ###
+#### Example 1 ####
 
-#### Invocation ####
+The following fragment of template source
 
 ```modula-2
 (*?FORTO(i, 1, 80)*)
@@ -68,7 +66,7 @@ TYPE (*?CAT(String, i)*) = ARRAY [0..i] OF CHAR;
 (*?OTROF*)
 ```
 
-#### Expanded Result ####
+will be expanded to the following output
 
 ```modula-2
 TYPE String1 = ARRAY [0..1] OF CHAR;
@@ -78,7 +76,9 @@ TYPE String3 = ARRAY [0..1] OF CHAR;
 TYPE String80 = ARRAY [0..80] OF CHAR;
 ```
 
-#### Invocation ####
+#### Example 2 ####
+
+The following fragment of template source
 
 ```modula-2
 TYPE VariableLengthString = RECORD
@@ -90,7 +90,7 @@ TYPE VariableLengthString = RECORD
 END; (* VariableLengthString *)
 ```
 
-#### Expanded Result ####
+will be expanded to the following output
 
 ```modula-2
 TYPE VariableLengthString = RECORD
@@ -104,11 +104,9 @@ TYPE VariableLengthString = RECORD
 END (* VariableLengthString *)
 ```
 
-## Predefined Macro EVAL ##
+### EVAL ###
 
 The `EVAL` directive shall be replaced in the output with the value of its argument. Its argument shall be an arithmetic expression.
-
-### Invocation ###
 
 ```
 eval :=
@@ -118,15 +116,15 @@ eval :=
 alias expr = <Modula-2 expression> ;
 ```
 
-### Example ###
+#### Example ####
 
-#### Invocation ####
+The following fragment of template source
 
 ```modula-2
 1(*?FORTO(i, 1, 7)*), (*?EVAL(2*i+1)*)(*?OTROF*)
 ```
 
-#### Expanded Result ####
+will be expanded to the following output
 
 ```modula-2
 1, 3, 5, 7, 9, 11, 13, 15
