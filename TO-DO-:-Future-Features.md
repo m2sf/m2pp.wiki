@@ -90,18 +90,18 @@ closingTag :=
 
 ```modula-2
 (*?FORTO(i, 0, 4)*)
-m[i] := 2*i+1;
+m[i] := 0;
 (*?OTROF*)
 ```
 
 #### Expanded Result ####
 
 ```modula-2
-m[0] := 1;
-m[1] := 3;
-m[2] := 5;
-m[3] := 7;
-m[4] := 9;
+m[0] := 0;
+m[1] := 0;
+m[2] := 0;
+m[3] := 0;
+m[4] := 0;
 ```
 
 ## Predefined Macro CAT ##
@@ -112,10 +112,10 @@ An invocation of macro `CAT` shall be replaced in the output with the concatenat
 
 ```
 cat :=
-  '(*?CAT(' ident ',' variant ')*)'
+  '(*?CAT(' expr ',' expr ')*)'
   ;
 
-alias ident, variant = StdIdent ;
+alias expr = <Modula-2 expression> ;
 ```
 
 ### Example ###
