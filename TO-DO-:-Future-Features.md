@@ -42,7 +42,7 @@ CONST VersionString = "ISO version";
 if the value of placeholder `ver` matches `"iso"`, or
 
 ```modula-2
-CONST VersionString = "PIM";
+CONST VersionString = "PIM version";
 ```
 
 if the value of placeholder `ver` does not match `"iso"`.
