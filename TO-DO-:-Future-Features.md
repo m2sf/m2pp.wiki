@@ -120,13 +120,21 @@ component :=
   ;
 ```
 
-### Example ###
+### Examples ###
 
 #### Invocation ####
 
 ```modula-2
 (*?CAT(Foo, Bar)*)
 ```
+
+#### Expanded Result ####
+
+```modula-2
+FooBar
+```
+
+#### Invocation ####
 
 ```modula-2
 TYPE VariableLengthString = RECORD
@@ -139,10 +147,6 @@ END; (* VariableLengthString *)
 ```
 
 #### Expanded Result ####
-
-```modula-2
-FooBar
-```
 
 ```modula-2
 TYPE VariableLengthString = RECORD
