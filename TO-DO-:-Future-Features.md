@@ -1,12 +1,18 @@
 ## Directives ##
 
-### IF, ELSE ###
+### IF ###
 
-The `IF` directive shall insert source text within its body conditionally depending on a relational expression. Source text placed between the opening tag and an optional `ELSE` tag or the closing tag will be copied into the output if the relational expression is true. Source text placed between an optional `ELSE` tag and the closing tag will be copied into the output if the relational expression is false.
+The `IF` directive shall insert source text within its body conditionally depending on a relational expression.
+
+Source text placed between the opening tag and an optional `ELIF` or `ELSE` tag or the closing tag will be copied into the output if the relational expression in the `IF` tag is true.
+
+Source text placed between an optional `ELIF` tag and a following `ELIF` or `ELSE` tag or the closing tag will be copied into the output if the relational expression in the `IF` tag is false, the relational expressions of any preceding `ELIF` tags are false, and the relational expression in the `ELIF` tag is true.
+
+Source text placed between an optional `ELSE` tag and the closing tag will be copied into the output if the relational expression in the `IF` tag is false and the relational expressions of any `ELIF` tags are false.
 
 ```
 if :=
-  openingTag body ( elseTag body )? closingTag
+  openingTag body ( elifTag body )* ( elseTag body )? closingTag
   ;
 
 openingTag :=
@@ -15,6 +21,10 @@ openingTag :=
 
 body :=
   printableCharacter*
+  ;
+
+elifTag :=
+  '(*?ELIF(' term relOp term ')*)'
   ;
 
 elseTag :=
