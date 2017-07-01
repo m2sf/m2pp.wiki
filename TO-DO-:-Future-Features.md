@@ -104,6 +104,41 @@ m[3] := 7;
 m[4] := 9;
 ```
 
+## Affixing a FOR TO Loop Variant to an Identifier ##
+
+### Invocation ###
+
+```
+catMacro :=
+  '(*?CAT(' ident ',' variant ')*)'
+  ;
+
+alias ident, variant = StdIdent ;
+```
+
+### Example ###
+
+#### Invocation ####
+
+```modula-2
+CASE size OF
+(*?FORTO(i, 1, 80)*)
+(*?IF(i=1) (*?ELSE*)|(*?FI*) i : string^.intern := CAST(AOC.(*?CAT(Len, i)*), addr)
+(*?OTROF*)
+END; (* CASE *)
+```
+
+#### Expanded Result ####
+
+```modula-2
+CASE size OF
+  1 : string^.intern := CAST(AOC.Len1, addr)
+| 2 : string^.intern := CAST(AOC.Len2, addr)
+| 3 : string^.intern := CAST(AOC.Len3, addr)
+...
+| 80 : string^.intern := CAST(AOC.Len80, addr)
+```
+
 ## Functions ##
 
 ### Definition ###
