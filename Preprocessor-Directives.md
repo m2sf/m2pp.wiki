@@ -179,7 +179,7 @@ alias indexArg = <Modula-2 expression> ;
 (* ##VER## version *)
 (*?IF(ver=pim)*)
 (*?FORIN(i, RESWORD)*)
-Insert(table, RESWORD(i));
+Insert(table, RESWORD(i));(*?NL*)
 (*?END FORIN*)
 
 (*?ELIF(ver=iso)*)
