@@ -6,8 +6,8 @@ The initial version implements the following reduced feature set:
 
 * template comments
 * simple placeholder expansion
-* predefined placeholders with the uppercase, capitalised and lowercase names of the output version
-* builtin directives `IMPCAST` and `TCAST` to insert PIM and ISO specific casts into the output
+* predefined placeholders `ver`, `Ver` and `VER`
+* two builtin directives `IMPCAST` and `TCAST`
 
 These features will now be described in further detail below.
 
