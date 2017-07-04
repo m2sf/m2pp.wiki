@@ -105,7 +105,7 @@ Directive `TCAST` inserts a PIM or ISO specific cast into the output depending o
 
 ```
 tcastDirective :=
-  '(*?' TCAST '(' typeIdent ',' valueIdent '*)'
+  '(*?' TCAST '(' typeIdent ',' valueIdent ')' '*)'
   ;
 ```
 
