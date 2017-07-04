@@ -7,7 +7,7 @@ The initial version implements the following reduced feature set:
 * template comments
 * simple placeholder expansion
 * predefined placeholders for version and filenames
-* two built-in directives `IMPCAST` and `TCAST`
+* two built-in directives `IMPCAST` and `TCAST` for dialect independent casting
 
 These features will now be described in further detail below.
 
