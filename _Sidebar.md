@@ -1,5 +1,4 @@
 ### Directives ###
-
 [MACRO](https://github.com/m2sf/m2pp/wiki/Preprocessor-Directives#macros)  
 [DEFUN](https://github.com/m2sf/m2pp/wiki/Preprocessor-Directives#functions)  
 [DEFMAP](https://github.com/m2sf/m2pp/wiki/Preprocessor-Directives#maps)  
