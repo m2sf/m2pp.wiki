@@ -367,7 +367,7 @@ The following fragment of template source
 TYPE VariableLengthString = RECORD
   CASE length : CARDINAL OF
 (*?FORTO(i, 1, 80)*)
-  (*?IF(i=1)*) (*?ELSE*)|(*?END*) i : string : (*?CAT(String, i)*)
+  (*?IF(i=1)*) (*?ELSE*)|(*?END*) i : string : (*?CAT(String, i)*)(*?NL*)
 (*?END FORTO*)
   END (* CASE *)
 END; (* VariableLengthString *)
