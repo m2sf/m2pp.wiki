@@ -189,7 +189,7 @@ table := { (*?FORIN(i, RESWORD*)RESWORD(i), (*?END*)};
 
 #### Expanded Results ####
 
-for `ver=pim`
+if `ver` matches `pim`
 
 ```modula-2
 (* PIM version *)
@@ -200,26 +200,25 @@ Insert(table, "ARRAY");
 ...
 ```
 
-for `ver=iso`
+if `ver` matches `iso`
 
 ```modula-2
 (* ISO version *)
 table := { "ALIAS", "AND", "ARGLIST", "ARRAY", ... }
 ```
 
-TO DO : everything below needs to be brought in line with latest grammar.
 
-## Directives ##
+## Builtins ##
 
-### IF ###
+### IF-ELIF-ELSE ###
 
-The `IF` directive shall insert source text within its body conditionally depending on a relational expression.
+The `IF`-`ELIF`-`ELSE` directive shall insert source text within its body conditionally depending on a relational expression.
 
-Source text placed between the opening tag and an optional `ELIF` or `ELSE` tag or the closing tag will be copied into the output if the relational expression in the `IF` tag is true.
+Source text placed between the opening tag and an optional `ELIF` or `ELSE` tag or the closing `END` tag will be copied into the output if the relational expression in the `IF` tag is true.
 
-Source text placed between an optional `ELIF` tag and a following `ELIF` or `ELSE` tag or the closing tag will be copied into the output if the relational expression in the `IF` tag is false, the relational expressions of any preceding `ELIF` tags are false, and the relational expression in the `ELIF` tag is true.
+Source text placed between an optional `ELIF` tag and a following `ELIF` or `ELSE` tag or the closing `END` tag will be copied into the output if the relational expression in the `IF` tag is false, the relational expressions of any preceding `ELIF` tags are false, and the relational expression in the `ELIF` tag is true.
 
-Source text placed between an optional `ELSE` tag and the closing tag will be copied into the output if the relational expression in the `IF` tag is false and the relational expressions of any `ELIF` tags are false.
+Source text placed between an optional `ELSE` tag and the closing `END` tag will be copied into the output if the relational expression in the `IF` tag is false and the relational expressions of any `ELIF` tags are false.
 
 ```
 if :=
@@ -243,7 +242,7 @@ elseTag :=
   ;
 
 closingTag :=
-  '(*?FI*)'
+  '(*?END' ( _ ident )? '*)'
   ;
 ```
 
@@ -259,24 +258,24 @@ PROCEDURE NewSet64
   ( VAR set : Set64; seg1, seg0 : CARDINAL );
 (*?ELIF(ver="64bit")*)
   ( VAR set : Set64; value : CARDINAL );
-(*?FI*)
+(*?END IF*)
 ```
 will be expanded to the following output,
 
-if `ver` matches `"16bit"`
+if `ver` matches `16bit`
 
 ```modula-2
 PROCEDURE NewSet64
   ( VAR set : Set64; seg3, seg2, seg1, seg0 : CARDINAL );
 ```
-if `ver` matches `"32bit"`
+if `ver` matches `32bit`
 
 ```modula-2
 PROCEDURE NewSet64
   ( VAR set : Set64; seg1, seg0 : CARDINAL );
 ```
 
-and if `ver` matches `"64bit"`
+and if `ver` matches `64bit`
 
 ```modula-2
 PROCEDURE NewSet64
@@ -302,7 +301,7 @@ body :=
   ;
 
 closingTag :=
-  '(*?OTROF*)'
+  '(*?END' ( _ ident )? *)'
   ;
 ```
 
@@ -312,8 +311,8 @@ The following fragment of template source
 
 ```modula-2
 (*?FORTO(i, 0, 4)*)
-m[i] := 0;
-(*?OTROF*)
+m[i] := 0;(*?NL*)
+(*?END*)
 ```
 
 will be expanded to the following output
@@ -346,8 +345,8 @@ The following fragment of template source
 
 ```modula-2
 (*?FORTO(i, 1, 80)*)
-TYPE (*?CAT(String, i)*) = ARRAY [0..i] OF CHAR;
-(*?OTROF*)
+TYPE (*?CAT(String, i)*) = ARRAY [0..i] OF CHAR;(*?NL*)
+(*?END*)
 ```
 
 will be expanded to the following output
@@ -368,8 +367,8 @@ The following fragment of template source
 TYPE VariableLengthString = RECORD
   CASE length : CARDINAL OF
 (*?FORTO(i, 1, 80)*)
-  (*?IF(i=1)*) (*?ELSE*)|(*?FI*) i : string : (*?CAT(String, i)*)
-(*?OTROF*)
+  (*?IF(i=1)*) (*?ELSE*)|(*?END*) i : string : (*?CAT(String, i)*)
+(*?END FORTO*)
   END (* CASE *)
 END; (* VariableLengthString *)
 ```
@@ -405,7 +404,7 @@ alias expr = <Modula-2 expression> ;
 The following fragment of template source
 
 ```modula-2
-1(*?FORTO(i, 1, 7)*), (*?EVAL(2*i+1)*)(*?OTROF*)
+1(*?FORTO(i, 1, 7)*), (*?EVAL(2*i+1)*)(*?END*)
 ```
 
 will be expanded to the following output
