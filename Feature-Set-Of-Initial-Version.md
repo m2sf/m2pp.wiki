@@ -43,9 +43,9 @@ Placeholders `infile` and `outfile` are always defined by M2PP with the names of
 
 ### Definition of the Output Version ###
 
-Placeholders `VER`, `Ver` and `ver` have special meanings. If any one of them is defined, the all-uppercase representation of the definition string is assigned to placeholder `VER`, its capitalised representation is assigned to placeholder `Ver` and its all-lowercase representation is assigned to placeholder `ver`.
+Placeholders `ver`, `Ver` and `VER` have special meanings. If any one of them is defined, the all-lowercase representation of the definition string is assigned to placeholder `ver`, its capitalised representation is assigned to placeholder `Ver` and its all-uppercase representation is assigned to placeholder `VER`.
 
-## Sample Expansion ##
+#### Sample Expansion ####
 
 The following example illustrates a template expansion.
 
@@ -73,4 +73,60 @@ will generate the following output file `String.iso.def` ...
 DEFINITION MODULE String; (* ISO version *)
 
 ...
+```
+
+### Builtin Directive IMPCAST ###
+
+Directive `IMPCAST` inserts an ISO specific import of `CAST` into the output if `ver` matches `iso`. Otherwise it will be ignored.
+
+```
+impcastDirective :=
+  '(*?' IMPCAST '*)'
+  ;
+```
+
+#### Example ####
+
+the following template source fragment
+
+```modula-2
+(*?IMPCAST*)
+```
+
+will generate the following output if `ver` matches `iso`
+
+```modula-2
+FROM SYSTEM IMPORT CAST;
+```
+
+### Builtin Directive TCAST ###
+
+Directive `TCAST` inserts a PIM or ISO specific cast into the output depending on the value of `ver`.
+
+```
+tcastDirective :=
+  '(*?' TCAST '(' typeIdent ',' valueIdent '*)'
+  ;
+```
+
+#### Example ####
+
+the following template source fragment
+
+```modula-2
+CONST NilString = (*?TCAST(StringT, NIL)*);
+```
+
+will generate the following output,
+
+if `ver` matches `pim`
+
+```modula-2
+CONST NilString = StringT(NIL);
+```
+
+if `ver` matches `iso`
+
+```modula-2
+CONST NilString = CAST(StringT, NIL);
 ```
