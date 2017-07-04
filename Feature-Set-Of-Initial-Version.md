@@ -6,8 +6,8 @@ The initial version implements the following reduced feature set:
 
 * template comments
 * simple placeholder expansion
-* predefined placeholders `ver`, `Ver` and `VER`
-* two builtin directives `IMPCAST` and `TCAST`
+* predefined placeholders for version and filenames
+* two built-in directives `IMPCAST` and `TCAST`
 
 These features will now be described in further detail below.
 
@@ -22,7 +22,7 @@ templateComment :=
 ```
 
 
-### Placeholder Expansion ###
+### Simple Placeholder Expansion ###
 
 Placeholders are denoted by leading and trailing `##` delimiters. An identifier must appear in between the delimiters. A placeholder whose identifier has been defined is replaced in the output with its definition.
 
@@ -75,9 +75,9 @@ DEFINITION MODULE String; (* ISO version *)
 ...
 ```
 
-### Builtin Directive IMPCAST ###
+### Built-in Directive IMPCAST ###
 
-Directive `IMPCAST` inserts an ISO specific import of `CAST` into the output if `ver` matches `iso`. Otherwise it will be ignored.
+Directive `IMPCAST` copies an ISO specific import of `CAST` to the output if `ver` matches `iso`. Otherwise it will be ignored and produces no output.
 
 ```
 impcastDirective :=
@@ -99,9 +99,9 @@ will generate the following output if `ver` matches `iso`
 FROM SYSTEM IMPORT CAST;
 ```
 
-### Builtin Directive TCAST ###
+### Built-in Directive TCAST ###
 
-Directive `TCAST` inserts a PIM or ISO specific cast into the output depending on the value of `ver`.
+Directive `TCAST` copies a PIM or ISO specific cast to the output, depending on the value of `ver`.
 
 ```
 tcastDirective :=
