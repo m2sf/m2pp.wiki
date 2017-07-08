@@ -75,9 +75,9 @@ newlineModeOption :=
 #### Examples ####
 
 ```
-$ m2pp Stacks.gen.def --outfile IntegerStack.def --dict valueType=INTEGER maxDepth=100
+$ m2pp Stacks.gen.def --outfile IntStack.def --dict valueType=INTEGER maxDepth=100
 ```
-Generates library interface `IntegerStack.def` from template `Stacks.gen.def` using `INTEGER` for key `valueType` and `100` for key `maxDepth`.
+Generates library interface `IntStack.def` from template `Stacks.gen.def` using `INTEGER` for key `valueType` and `100` for key `maxDepth`.
 
 ```
 $ m2pp Console.gen.mod --dict ver=iso
