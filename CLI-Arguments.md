@@ -82,7 +82,7 @@ Generates library interface `IntStack.def` from template `Stacks.gen.def` replac
 ```
 $ m2pp Console.gen.mod --dict ver=iso
 ```
-Generates library module `Console.iso.mod` from template `Console.gen.def`.
+Generates ISO Modula-2 specific library module `Console.iso.mod` from template `Console.gen.def`.
 
 ```
 $ m2pp Jurassic.mod --tabwidth 4 --newline crlf
