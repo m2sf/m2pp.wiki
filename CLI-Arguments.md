@@ -15,6 +15,7 @@ all diagnostics are off
 ### Processing Options ###
 
 The following processing options are available.
+
     --outfile
     --dict
     --tabwidth
