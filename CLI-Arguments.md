@@ -71,3 +71,20 @@ newlineModeOption :=
   '--newline' ( 'cr' | 'lf' | 'crlf' )
   ;
 ```
+
+#### Examples ####
+
+```
+$ m2pp Stacks.gen.def --outfile IntegerStack.def --dict valueType=INTEGER maxDepth=100
+```
+Generates library interface `IntegerStack.def` from template `Stacks.gen.def` using `INTEGER` for key `valueType` and `100` for key `maxDepth`.
+
+```
+$ m2pp Console.gen.mod --dict ver=iso
+```
+Generates library module `Console.iso.mod` from template `Console.gen.def`.
+
+```
+$ m2pp Jurassic.mod --tabwidth 4 --newline crlf
+```
+Reformats file `Jurassic.mod` by replacing each `TAB` with whitespace to match a tabulator width of four and replacing each end-of-line with `CR` `LF`.
