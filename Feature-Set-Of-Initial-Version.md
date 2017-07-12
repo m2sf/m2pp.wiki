@@ -77,7 +77,7 @@ DEFINITION MODULE String; (* ISO version *)
 
 ### Built-in Directive IMPCAST ###
 
-Directive `IMPCAST` copies an ISO specific import of `CAST` to the output if `ver` matches `iso`. Otherwise it will be ignored and produces no output.
+Directive `IMPCAST` writes an ISO specific import of `CAST` to the output if `ver` matches `iso`. Otherwise it will be ignored and produces no output.
 
 ```
 impcastDirective :=
@@ -101,7 +101,7 @@ FROM SYSTEM IMPORT CAST;
 
 ### Built-in Directive TCAST ###
 
-Directive `TCAST` copies a PIM or ISO specific cast to the output, depending on the value of `ver`.
+Directive `TCAST` writes a PIM or ISO specific cast to the output, depending on the value of `ver`.
 
 ```
 tcastDirective :=
