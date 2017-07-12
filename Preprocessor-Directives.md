@@ -353,8 +353,8 @@ will be expanded to the following output
 
 ```modula-2
 TYPE String1 = ARRAY [0..1] OF CHAR;
-TYPE String2 = ARRAY [0..1] OF CHAR;
-TYPE String3 = ARRAY [0..1] OF CHAR;
+TYPE String2 = ARRAY [0..2] OF CHAR;
+TYPE String3 = ARRAY [0..3] OF CHAR;
 ...
 TYPE String80 = ARRAY [0..80] OF CHAR;
 ```
