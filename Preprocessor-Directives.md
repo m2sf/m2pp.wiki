@@ -59,7 +59,7 @@ subtrahend := (*?TwosComplement(CARDINAL, value)*);
 #### Expanded Result ####
 
 ```modula-2
-subtrahend := MAX(CARDINAL) - value + 1
+subtrahend := MAX(CARDINAL) - value + 1;
 ```
 
 ## Functions ##
