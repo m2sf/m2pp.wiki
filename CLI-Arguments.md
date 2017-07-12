@@ -2,7 +2,7 @@
     m2pp information
 or
 
-    m2pp sourcefile [options]
+    m2pp sourcefile [options] [diagnostics]
 
 ### Information Options ###
     --help, -h
@@ -69,7 +69,11 @@ newlineModeOption :=
   ;
 ```
 
-#### Examples ####
+### Diagnostic Options ###
+    --verbose, -v
+    --show-settings
+
+### Examples ###
 
 ```
 $ m2pp Stacks.gen.def --outfile IntStack.def --dict valueType=INTEGER maxDepth=100
