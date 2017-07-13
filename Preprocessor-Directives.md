@@ -382,7 +382,7 @@ TYPE VariableLengthString = RECORD
   | 2 : string : String2
   | 3 : string : String3
   ...
-  | 80 : string80 : String80
+  | 80 : string : String80
   END (* CASE *)
 END (* VariableLengthString *)
 ```
