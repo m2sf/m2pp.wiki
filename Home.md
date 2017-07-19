@@ -31,6 +31,10 @@ These libraries should be part of any PIM Modula-2 compiler's library. For use w
 
 **There are no dependencies on any third party libraries.**
 
+For detailed dependency graphs for all project modules, please see section
+
+[Module Dependency Graphs](https://github.com/m2sf/m2pp/wiki/Module-Dependency-Graphs)
+
 ### OS support ###
 
 M2PP will run on any operating system with target support by the compiler with which it was built.
