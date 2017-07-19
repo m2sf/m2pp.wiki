@@ -1,5 +1,3 @@
-## Module Dependency Graphs ##
-
 ### Module ArgLexer ###
 
 ![ArgLexer.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/ArgLexer.dep.png)
@@ -83,3 +81,9 @@
 ### Module Tabulator ###
 
 ![Tabulator.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/Tabulator.dep.png)
+
+## Legend ##
+
+* Ellipses denote project modules
+* Rectangles denote standard library modules or adapters
+* Dotted lines denote weak dependencies only used in case of build time errors
