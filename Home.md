@@ -49,4 +49,22 @@ or by email
 
 trijezdci (gmail)
 
+#### TO DOs ####
+
+At present, the following tasks could use a little help from collaborators:
+
+##### Scripts #####
+* launch script for AmigaOS
+* build configuration script for AmigaOS
+* build configuration script for Windows
+* build configuration script for OpenVMS
+
+##### Adaptation Libraries #####
+* foreign definition modules to C's `stdio.h` and `unistd.h` for ACK Modula-2
+* foreign definition modules to C's `stdio.h` and `unistd.h` for MOCKA Modula-2
+* foreign definition modules to C's `stdio.h` and `unistd.h` for Ulm's Modula-2
+* implementation of module `FileSystemAdapter` for Aglet Modula-2
+* implementation of module `FileSystemAdapter` for Clarion Modula-2
+* implementation of module `FileSystemAdapter` for Garden's Point Modula-2
+
 +++
