@@ -60,11 +60,11 @@ At present, the following tasks could use a little help from collaborators:
 * build configuration script for OpenVMS
 
 ##### Adaptation Libraries #####
-* foreign definition modules to C's `stdio.h` and `unistd.h` for ACK Modula-2
-* foreign definition modules to C's `stdio.h` and `unistd.h` for MOCKA Modula-2
-* foreign definition modules to C's `stdio.h` and `unistd.h` for Ulm's Modula-2
-* implementation of module `FileSystemAdapter` for Aglet Modula-2
-* implementation of module `FileSystemAdapter` for Clarion Modula-2
-* implementation of module `FileSystemAdapter` for Garden's Point Modula-2
+* foreign definition module [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.def) for ACK Modula-2
+* foreign definition module [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.def) for MOCKA Modula-2
+* foreign definition module [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.def) for Ulm's Modula-2 System
+* implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Aglet Modula-2
+* implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Clarion Modula-2
+* implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Garden's Point Modula-2
 
 +++
