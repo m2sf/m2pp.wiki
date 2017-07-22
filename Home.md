@@ -64,4 +64,11 @@ At present, the following tasks could use a little help from collaborators:
 * implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Aglet Modula-2
 * implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Clarion Modula-2
 
+##### Features #####
+* implement `--show-settings` output
+
+##### Missing Functionality #####
+* procedure `AppendSliceToArray` in `CharArray.iso.mod`
+* procedure `AppendSliceToArray` in `CharArray.pim.mod`
+
 +++
