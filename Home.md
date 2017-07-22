@@ -70,5 +70,3 @@ At present, the following tasks could use a little help from collaborators:
 ##### Missing Functionality #####
 * procedure `AppendSliceToArray` in `CharArray.iso.mod`
 * procedure `AppendSliceToArray` in `CharArray.pim.mod`
-
-+++
