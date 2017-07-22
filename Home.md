@@ -51,7 +51,7 @@ trijezdci (gmail)
 
 #### TO DOs ####
 
-At present, the following tasks could use a little help from collaborators:
+At present, some of the following tasks could use a little help from collaborators:
 
 ##### Scripts #####
 * launch script for AmigaOS
