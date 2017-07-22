@@ -60,10 +60,8 @@ At present, the following tasks could use a little help from collaborators:
 * build configuration script for OpenVMS
 
 ##### Adaptation Libraries #####
-* foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for ACK Modula-2
 * foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for Ulm's Modula-2 System
 * implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Aglet Modula-2
 * implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Clarion Modula-2
-* implementation of module [`FileSystemAdapter`](https://github.com/m2sf/m2pp/blob/master/src/FileSystemAdapter.def) for Garden's Point Modula-2
 
 +++
