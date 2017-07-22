@@ -70,3 +70,7 @@ At present, some of the following tasks could use a little help from collaborato
 ##### Missing Functionality #####
 * implement procedure `AppendSliceToArray` in `CharArray.iso.mod`
 * implement procedure `AppendSliceToArray` in `CharArray.pim.mod`
+
+##### Bugs #####
+* bit width calculation in `Hash.cardinal.mod`
+* bit width calculation in `Hash.longint.mod`
