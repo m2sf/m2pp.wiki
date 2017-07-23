@@ -60,16 +60,15 @@ At present, some of the following tasks could use a little help from collaborato
 * build configuration script for OpenVMS
 
 ##### Adaptation Libraries #####
-* implementation of ISO version of module `BasicFileIO`
-* implementation of module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
-* implementation of module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
+* implement POSIX version of module [`Terminal`](https://github.com/m2sf/m2pp/blob/master/src/Terminal.iso.def)
+* implement ISO version of module [`BasicFileIO`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileIO.def)
+* implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
+* implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
 * foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for Ulm's Modula-2 System
 
 ##### Features #####
 * implement `--show-settings` output
 
 ##### Missing Functionality #####
-* implement POSIX version of module `Terminal`
-* implement procedure `AppendSliceToArray` in `CharArray.iso.mod`
-* implement procedure `AppendSliceToArray` in `CharArray.pim.mod`
-* implement procedure `GetFileSize` in all versions of `BasicFileSys`
+* implement procedure `AppendSliceToArray` in module [`CharArray.mod`](https://github.com/m2sf/m2pp/blob/master/src/imp/CharArray.mod)
+* implement procedure `GetFileSize` in all versions of [`BasicFileSys`](https://github.com/m2sf/m2pp/tree/master/src/imp/BasicFileSys)
