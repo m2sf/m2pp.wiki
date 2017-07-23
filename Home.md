@@ -68,5 +68,7 @@ At present, some of the following tasks could use a little help from collaborato
 * implement `--show-settings` output
 
 ##### Missing Functionality #####
+* implement POSIX version of module `Terminal`
 * implement procedure `AppendSliceToArray` in `CharArray.iso.mod`
 * implement procedure `AppendSliceToArray` in `CharArray.pim.mod`
+* implement procedure `GetFileSize` in all versions of `BasicFileSys`
