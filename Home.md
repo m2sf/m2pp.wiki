@@ -66,9 +66,7 @@ At present, some of the following tasks could use a little help from collaborato
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
 * foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for Ulm's Modula-2 System
 
-##### Features #####
-* implement `--show-settings` output
-
 ##### Missing Functionality #####
+* implement `--show-settings` output
 * implement procedure `AppendSliceToArray` in module [`CharArray.mod`](https://github.com/m2sf/m2pp/blob/master/src/imp/CharArray.mod)
 * implement procedure `GetFileSize` in all versions of [`BasicFileSys`](https://github.com/m2sf/m2pp/tree/master/src/imp/BasicFileSys)
