@@ -60,6 +60,7 @@ At present, some of the following tasks could use a little help from collaborato
 * build configuration script for OpenVMS
 
 ##### Adaptation Libraries #####
+* complete implementation of ISO version of module `BasicFileIO`
 * implementation of module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
 * implementation of module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
 * foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for Ulm's Modula-2 System
@@ -69,7 +70,6 @@ At present, some of the following tasks could use a little help from collaborato
 
 ##### Missing Functionality #####
 * implement POSIX version of module `Terminal`
-* complete implementation of ISO version of `BasicFileIO`
 * implement procedure `AppendSliceToArray` in `CharArray.iso.mod`
 * implement procedure `AppendSliceToArray` in `CharArray.pim.mod`
 * implement procedure `GetFileSize` in all versions of `BasicFileSys`
