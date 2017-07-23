@@ -64,7 +64,6 @@ At present, some of the following tasks could use a little help from collaborato
 * implement ISO version of module [`BasicFileIO`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileIO.def)
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
-* foreign definition modules [`stdio`](https://github.com/m2sf/m2pp/blob/master/src/posix/stdio.gm2.pim.def) and [`unistd`](https://github.com/m2sf/m2pp/blob/master/src/posix/unistd.gm2.def) for Ulm's Modula-2 System
 
 ##### Missing Functionality #####
 * implement `--show-settings` output
