@@ -67,4 +67,4 @@ At present, some of the following tasks could use a little help from collaborato
 ##### Missing Functionality #####
 * implement `--show-settings` output
 * implement `fromConcatentation()` and `comparison()` in [`String.mod`](https://github.com/m2sf/m2pp/blob/master/src/imp/CharArray.mod)
-* implement `GetFileSize()` in all versions of module [`BasicFileSys`] (https://github.com/m2sf/m2pp/tree/master/src/imp/BasicFileSys)
+* implement `GetFileSize()` in all versions of module [`BasicFileSys`](https://github.com/m2sf/m2pp/tree/master/src/imp/BasicFileSys)
