@@ -65,7 +65,6 @@ At present, some of the following tasks could use a little help from collaborato
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
 
 ##### Missing Functionality #####
-* implement `--build-info` output
 * implement `--show-settings` output
 * implement `concat()` and `comparison()` in module [`String`](https://github.com/m2sf/m2pp/blob/master/src/String.iso.def)
 * implement `GetFileSize()` in all versions of module [`BasicFileSys`](https://github.com/m2sf/m2pp/tree/master/src/imp/BasicFileSys)
