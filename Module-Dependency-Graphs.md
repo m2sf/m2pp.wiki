@@ -70,6 +70,10 @@
 
 ![Preprocessor.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/Preprocessor.dep.png)
 
+### Module Proc ###
+
+![Proc.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/Proc.dep.png)
+
 ### Module Settings ###
 
 ![Settings.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/Settings.dep.png)
