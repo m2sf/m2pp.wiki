@@ -93,6 +93,5 @@
 ## Legend ##
 
 * Ellipses denote project modules
-* Rectangles denote standard library modules or adapters
+* Rectangles denote standard library modules
 * Solid lines denote dependencies in the direction of the arrow
-* Dotted lines denote weak dependencies only used in case of build time errors
