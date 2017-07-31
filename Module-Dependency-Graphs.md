@@ -14,6 +14,10 @@
 
 ![BasicFileIO.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/BasicFileIO.dep.png)
 
+### Module BasicFileSys ###
+
+![BasicFileSys.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/BasicFileSys.dep.png)
+
 ### Module BuildParams ###
 
 ![BuildParams.dep](https://github.com/m2sf/M2PP-Module-Dependency-Graphs/blob/master/png/BuildParams.dep.png)
