@@ -10,6 +10,22 @@ or
     --license
     --build-info
 
+#### Help Option ####
+
+The `--help` option prints usage information to the console.
+
+#### Version Option ####
+
+The `--version` option prints the software version to the console.
+
+#### License Option ####
+
+The `--license` option prints license information to the console.
+
+#### Build-Info Option ####
+
+The `--bbuild-info` option prints build parameters to the console.
+
 ### Processing Options ###
 
 The following processing options are available.
