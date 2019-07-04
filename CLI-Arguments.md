@@ -16,7 +16,7 @@ The `--help` option prints usage information to the console.
 
 #### Version Option ####
 
-The `--version` option prints the software version to the console.
+The `--version` option prints the executable's version to the console.
 
 #### License Option ####
 
@@ -24,7 +24,7 @@ The `--license` option prints license information to the console.
 
 #### Build-Info Option ####
 
-The `--build-info` option prints build parameters to the console.
+The `--build-info` option prints the executable's build parameters to the console.
 
 ### Processing Options ###
 
