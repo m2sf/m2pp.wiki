@@ -8,6 +8,7 @@ or
     --help, -h
     --version, -V
     --license
+    --build-info
 
 ### Processing Options ###
 
