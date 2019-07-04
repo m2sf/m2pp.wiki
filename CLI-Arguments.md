@@ -24,7 +24,7 @@ The `--license` option prints license information to the console.
 
 #### Build-Info Option ####
 
-The `--bbuild-info` option prints build parameters to the console.
+The `--build-info` option prints build parameters to the console.
 
 ### Processing Options ###
 
