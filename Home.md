@@ -56,8 +56,8 @@ At present, some of the following tasks could use a little help from collaborato
 ##### Scripts #####
 * launch script for AmigaOS
 * build configuration script for AmigaOS
-* build configuration script for Windows
 * build configuration script for OpenVMS
+* complete build configuration script for Windows
 
 ##### Adaptation Libraries #####
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
