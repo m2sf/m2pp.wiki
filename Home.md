@@ -54,9 +54,9 @@ trijezdci (gmail)
 At present, some of the following tasks could use a little help from collaborators:
 
 ##### Scripts #####
-* launch script for AmigaOS
-* build configuration script for AmigaOS
-* build configuration script for OpenVMS
+* write launch script for AmigaOS
+* write build configuration script for AmigaOS
+* write build configuration script for OpenVMS
 * complete build configuration script for Windows
 
 ##### Adaptation Libraries #####
