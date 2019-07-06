@@ -60,7 +60,6 @@ At present, some of the following tasks could use a little help from collaborato
 * build configuration script for OpenVMS
 
 ##### Adaptation Libraries #####
-* implement ISO version of module [`BasicFileIO`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileIO.def)
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Aglet Modula-2
 * implement module [`BasicFileSys`](https://github.com/m2sf/m2pp/blob/master/src/BasicFileSys.cardinal.def) for Clarion Modula-2
 
