@@ -41,11 +41,7 @@ M2PP will run on any operating system with target support by the compiler with w
 
 ### Collaboration ###
 
-If you would like to contribute to the project, please get in touch via
-
-[![Join the chat at https://gitter.im/modula-2/Lobby](https://badges.gitter.im/modula-2/Lobby.svg)](https://gitter.im/modula-2/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
-or by email
+If you would like to contribute to the project, please get in touch by email
 
 trijezdci (gmail)
 
